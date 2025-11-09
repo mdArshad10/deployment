@@ -1,18 +1,20 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
-const url = "http//localhost:3000";
+const url = "https://210.79.129.152:3000";
 
 function App() {
   const [data, setData] = useState("");
 
   useEffect(() => {
-    const fetch = async () => {
+    const fetchData = async () => {
+      console.log("Fetching from:", `${url}/api/message`);
       const resp = await fetch(`${url}/api/message`);
       const respData = await resp.json();
-      setData(respData);
+      console.log(respData);
+      setData(respData.message);
     };
-    fetch();
+    fetchData();
   }, []);
 
   return (
